@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Девичники | Встречи для девушек</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FDFBF7;
+            --sand: #E8DCC8;
+            --sand-dark: #D4C4A8;
+            --olive: #8A9A7B;
+            --olive-light: #A3B593;
+            --gold: #C9A962;
+            --gold-light: #D4B978;
+            --warm-white: #FFF9F0;
+            --text-dark: #4A4A4A;
+            --text-light: #6B6B6B;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section with Video */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(253, 251, 247, 0.6) 0%, rgba(232, 220, 200, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .sound-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--olive);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sound-toggle:hover {
+            background: var(--olive);
+            transform: scale(1.1);
+        }
+
+        .sound-toggle:hover svg {
+            stroke: white;
+        }
+
+        .sound-toggle svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--olive);
+            transition: stroke 0.3s ease;
+        }
+
+        .welcome-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .welcome-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .welcome-content {
+            background: var(--cream);
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 500px;
+            margin: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--olive);
+            margin-bottom: 15px;
+        }
+
+        .welcome-content p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .welcome-content .btn {
+            margin: 10px;
+        }
+
+        .welcome-content .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--olive);
+            color: var(--olive);
+        }
+
+        .welcome-content .btn-secondary:hover {
+            background: var(--olive);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-light) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(138, 154, 123, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(138, 154, 123, 0.4);
+            background: linear-gradient(135deg, var(--olive-light) 0%, var(--olive) 100%);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--olive);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            margin-bottom: 60px;
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .section-title::after {
+            content: '✦';
+            display: block;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-top: 15px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--warm-white);
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-highlight {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--olive);
+            font-style: italic;
+            margin-top: 30px;
+        }
+
+        /* Organizer Section */
+        .organizer {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--sand) 100%);
+        }
+
+        .organizer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .organizer-photo {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .organizer-text h3 {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--text-dark);
+        }
+
+        .organizer-text p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Activities Section */
+        .activities {
+            background: var(--cream);
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .activity-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .activity-card h4 {
+            font-size: 1.4rem;
+            color: var(--olive);
+            margin-bottom: 10px;
+        }
+
+        /* Video Gallery Section */
+        .video-gallery {
+            background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%);
+        }
+
+        .video-gallery-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .video-gallery-intro p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .video-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 9/16;
+            background: var(--sand);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .video-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .video-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .video-caption {
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .video-play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .video-play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--olive);
+            margin-left: 4px;
+        }
+
+        .video-item:hover .video-play-btn {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox video {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 10px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .lightbox-close:hover {
+            color: var(--gold);
+        }
+
+        .lightbox-caption {
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: linear-gradient(135deg, var(--olive) 0%, var(--olive-light) 100%);
+            color: white;
+        }
+
+        .benefits .section-title {
+            color: white;
+        }
+
+        .benefits .section-title::after {
+            color: var(--sand);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .benefit-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .benefit-item p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Events Section */
+        .events {
+            background: var(--warm-white);
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 30px;
+        }
+
+        .event-date {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .event-content h4 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .event-details {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .event-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--olive);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .event-card .btn {
+            width: 100%;
+            text-align: center;
+            padding: 15px 30px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            background: var(--cream);
+            padding: 100px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(180deg, var(--sand) 0%, var(--cream) 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--olive);
+        }
+
+        /* Process Section */
+        .process {
+            background: var(--warm-white);
+        }
+
+        .process-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--olive) 100%);
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .process-step:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .process-step:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .process-step-content {
+            width: 50%;
+            padding: 0 40px;
+        }
+
+        .process-step:nth-child(odd) .process-step-content {
+            text-align: right;
+        }
+
+        .process-step-number {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--olive);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            box-shadow: 0 0 0 8px var(--cream);
+        }
+
+        .process-step h4 {
+            font-size: 1.4rem;
+            color: var(--olive);
+            margin-bottom: 10px;
+        }
+
+        .process-step p {
+            color: var(--text-light);
+        }
+
+        /* Form Section */
+        .form-section {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--sand);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--cream);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--olive);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-section .btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+
+        .footer-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: var(--sand);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: var(--olive);
+            border-radius: 50%;
+            margin: 0 10px;
+            line-height: 50px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .organizer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .organizer-photo {
+                height: 350px;
+            }
+
+            .process-timeline::before {
+                left: 25px;
+            }
+
+            .process-step,
+            .process-step:nth-child(even) {
+                flex-direction: row;
+            }
+
+            .process-step-content,
+            .process-step:nth-child(odd) .process-step-content {
+                width: 100%;
+                padding-left: 70px;
+                text-align: left;
+            }
+
+            .process-step-number {
+                left: 25px;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .video-item {
+                aspect-ratio: 9/14;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Modal -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-content">
+            <h3>Добро пожаловать ✨</h3>
+            <p>Здесь царит атмосфера тепла, уюта и женской дружбы. Хочешь услышать приветствие?</p>
+            <button class="btn" onclick="enableSound()">Да, включить звук</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Нет, спасибо</button>
+        </div>
+    </div>
+
+    <!-- Sound Toggle Button -->
+    <button class="sound-toggle" id="soundToggle" onclick="playGreeting()" title="Включить приветствие">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+    </button>
+
+    <!-- Hero Section with Video -->
+    <section class="hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1533174072545-7f4b6f24b4a1?w=1920&h=1080&fit=crop">
+            <source src="7.mov" type="video/mp4">
+            <source src="7.MOV" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Девичники, в которые хочется возвращаться</h1>
+            <p>Встречи для девушек: пикники, творчество, танцы и живое общение</p>
+            <a href="#form" class="btn">Хочу к вам</a>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">О проекте</h2>
+            <div class="about-content">
+                <p>Это не про скучные встречи.</p>
+                <p>Это про теплые вечера на природе, смех, творчество и настоящие разговоры.</p>
+                <p class="about-highlight">Место, где время замедляется, а душа наполняется теплом</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Gallery Section - How It Was -->
+    <section class="video-gallery" id="video-gallery">
+        <div class="container">
+            <h2 class="section-title">Как это было</h2>
+            <p class="section-subtitle">Живые моменты наших встреч</p>
+            <div class="video-gallery-intro">
+                <p>Никакой постановки — только настоящие эмоции, смех и атмосфера, которую хочется переживать снова и снова</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-item" onclick="openLightbox('1.mov', 'расслабляемся 🌿')">
+                    <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
+                        <source src="1.mov" type="video/mp4">
+                        <source src="1.MOV" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-caption">расслабляемся 🌿</div>
+                        <div class="video-play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-item" onclick="openLightbox('5.mov', 'мини трипы по Insta-местам 📸')">
+                    <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
+                        <source src="5.mov" type="video/mp4">
+                        <source src="5.MOV" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-caption">мини трипы по Insta-местам 📸</div>
+                        <div class="video-play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-item" onclick="openLightbox('3.mov', 'танцуем на закате и едим 🌅')">
+                    <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
+                        <source src="3.mov" type="video/mp4">
+                        <source src="3.MOV" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-caption">танцуем на закате и едим 🌅</div>
+                        <div class="video-play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-item" onclick="openLightbox('6.mov', 'танцуем и смеемся 💃')">
+                    <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
+                        <source src="6.mov" type="video/mp4">
+                        <source src="6.MOV" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-caption">танцуем и смеемся 💃</div>
+                        <div class="video-play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-item" onclick="openLightbox('весна.MOV', 'весеннее настроение 🌸')">
+                    <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
+                        <source src="весна.MOV" type="video/mp4">
+                        <source src="весна.MOV" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-caption">весеннее настроение 🌸</div>
+                        <div class="video-play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-item" onclick="openLightbox('готовка .MP4', 'вкусно готовим 👩‍🍳')">
+                    <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
+                        <source src="готовка .MP4" type="video/mp4">
+                        <source src="готовка .MP4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay">
+                        <div class="video-caption">вкусно готовим 👩‍🍳</div>
+                        <div class="video-play-btn">
+                            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizer Section -->
+    <section class="organizer" id="organizer">
+        <div class="container">
+            <h2 class="section-title">Кто организует</h2>
+            <div class="organizer-content">
+                <img src="ксю и Н.JPG" alt="Организаторы" class="organizer-photo">
+                <div class="organizer-text">
+                    <h3>Привет, мы Ксюша и Настя ✨</h3>
+                    <p>Мы создали это пространство, потому что верим: каждой девушке нужно место, где можно быть собой.</p>
+                    <p>Здесь нет масок и притворства. Только искренние улыбки, теплые объятия и разговоры до рассвета.</p>
+                    <p>Мы обожаем собирать близких по духу людей вокруг вкусной еды, хорошей музыки и творчества. Для нас это не просто встречи — это создание маленького мира, где царят любовь и поддержка.</p>
+                    <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--olive); font-style: italic; margin-top: 20px;">С любовью к каждому моменту 🤍</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="activities" id="activities">
+        <div class="container">
+            <h2 class="section-title">Что мы делаем</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <div class="activity-icon">🧺</div>
+                    <h4>Пикники на природе</h4>
+                    <p>Уютные встречи в живописных местах</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">🏡</div>
+                    <h4>Встречи в домиках</h4>
+                    <p>Теплые вечера в уютных пространствах</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">👩‍🍳</div>
+                    <h4>Мастер-классы по готовке</h4>
+                    <p>Учимся создавать кулинарные шедевры</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">🏺</div>
+                    <h4>Лепка из глины</h4>
+                    <p>Медитативное творчество руками</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">🍷</div>
+                    <h4>Роспись бокалов</h4>
+                    <p>Создаем красоту своими руками</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">💃</div>
+                    <h4>Танцы и музыка</h4>
+                    <p>Свобода движения под любимые треки</p>
+                </div>
+                <div class="activity-card">
+                    <div class="activity-icon">💕</div>
+                    <h4>Разговоры по душам</h4>
+                    <p>Искренние беседы в безопасном пространстве</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2 class="section-title">Зачем приходить</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-number">01</div>
+                    <p>Отдохнуть от рутины и повседневных забот</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">02</div>
+                    <p>Познакомиться с близкими по духу людьми</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">03</div>
+                    <p>Провести время красиво и со вкусом</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">04</div>
+                    <p>Попробовать творчество без ожиданий</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-number">05</div>
+                    <p>Просто выдохнуть и быть собой</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events">
+        <div class="container">
+            <h2 class="section-title">Ближайшие встречи</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <img src="пикник у озера .jpeg" alt="Пикник" class="event-image">
+                    <div class="event-content">
+                        <div class="event-date">25 Июня 2026</div>
+                        <h4>Летний пикник у озера</h4>
+                        <p class="event-details">
+                            📍 Загородный парк<br>
+                            🧺 Пикник с закусками и вином<br>
+                            🎨 Пленэр и творчество
+                        </p>
+                        <p class="event-price">4 000 ₽</p>
+                        <a href="#form" class="btn">Записаться</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <img src="гончарное дело .jpeg" alt="Гончарное дело" class="event-image">
+                    <div class="event-content">
+                        <div class="event-date">10 Июля 2026</div>
+                        <h4>Гончарный вечер</h4>
+                        <p class="event-details">
+                            📍 Уютная студия в центре<br>
+                            🏺 Мастер-класс по гончарному делу<br>
+                            🍷 Вино и закуски
+                        </p>
+                        <p class="event-price">3 000 ₽</p>
+                        <a href="#form" class="btn">Записаться</a>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <img src="вечеринка у бассейна .jpeg" alt="Вечеринка у бассейна" class="event-image">
+                    <div class="event-content">
+                        <div class="event-date">28 Июля 2026</div>
+                        <h4>Вечеринка у бассейна</h4>
+                        <p class="event-details">
+                            📍 Загородный клуб<br>
+                            🏊‍♀️ Бассейн и зона отдыха<br>
+                            🍹 Коктейли и закуски<br>
+                            🎵 Музыка и танцы до заката
+                        </p>
+                        <p class="event-price">6 000 ₽</p>
+                        <a href="#form" class="btn">Записаться</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Атмосфера</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="еда.jpeg" alt="Еда">
+                </div>
+                <div class="gallery-item">
+                    <img src="искусство.jpg" alt="Искусство">
+                </div>
+                <div class="gallery-item">
+                    <img src="общение .jpeg" alt="Общение">
+                </div>
+                <div class="gallery-item">
+                    <img src="спорт .jpeg" alt="Спорт">
+                </div>
+                <div class="gallery-item">
+                    <img src="творчество .jpeg" alt="Творчество">
+                </div>
+                <div class="gallery-item">
+                    <img src="готовка .jpg" alt="Готовка">
+                </div>
+                <div class="gallery-item">
+                    <img src="обьятия .jpg" alt="Объятия">
+                </div>
+                <div class="gallery-item">
+                    <img src="книжный клуб.jpg" alt="Книжный клуб">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Отзывы</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Это было волшебно! Я пришла одна, а ушла с новыми подругами. Столько тепла и искренности я не чувствовала давно.</p>
+                    <p class="testimonial-author">— Мария, 28 лет</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Наконец-то место, где можно выдохнуть и быть собой. Никакого притворства, только настоящие эмоции и разговоры.</p>
+                    <p class="testimonial-author">— Елена, 32 года</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Гончарный мастер-класс перевернул мое представление о творчестве. Я создала свою первую чашку и влюбилась в процесс!</p>
+                    <p class="testimonial-author">— Анна, 25 лет</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="container">
+            <h2 class="section-title">Как проходит встреча</h2>
+            <div class="process-timeline">
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h4>Собираемся</h4>
+                        <p>Встречаемся в уютном месте, знакомимся, создаем атмосферу доверия</p>
+                    </div>
+                    <div class="process-step-number">1</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h4>Знакомимся</h4>
+                        <p>Небольшие игры и упражнения для раскрепощения и первого контакта</p>
+                    </div>
+                    <div class="process-step-number">2</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h4>Готовим / Творим</h4>
+                        <p>Совместное творчество или приготовление еды — процесс, который объединяет</p>
+                    </div>
+                    <div class="process-step-number">3</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h4>Отдыхаем</h4>
+                        <p>Наслаждаемся результатами, общаемся, делимся впечатлениями</p>
+                    </div>
+                    <div class="process-step-number">4</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h4>Танцуем</h4>
+                        <p>Свободные танцы под любимую музыку — время для выражения себя</p>
+                    </div>
+                    <div class="process-step-number">5</div>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-content">
+                        <h4>Делимся</h4>
+                        <p>Завершающий круг: делимся чувствами, планами, контактами</p>
+                    </div>
+                    <div class="process-step-number">6</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form">
+        <div class="container">
+            <h2 class="section-title">Присоединиться</h2>
+            <div class="form-container">
+                <form id="applicationForm">
+                    <div class="form-group">
+                        <label for="name">ФИО</label>
+                        <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact">Телефон или Telegram</label>
+                        <input type="text" id="contact" name="contact" placeholder="@username или +7..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Возраст</label>
+                        <input type="number" id="age" name="age" placeholder="Сколько вам лет?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="allergies">Аллергии / Особенности</label>
+                        <textarea id="allergies" name="allergies" placeholder="Есть ли аллергии или dietary restrictions?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="day">Предпочтительный день</label>
+                        <select id="day" name="day">
+                            <option value="">Выберите удобный день</option>
+                            <option value="friday">Пятница</option>
+                            <option value="saturday">Суббота</option>
+                            <option value="sunday">Воскресенье</option>
+                            <option value="any">Любой день</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Если откликается — приходи.<br>У нас просто, тепло и по-настоящему.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="Telegram">✈️</a>
+                <a href="#" aria-label="WhatsApp">💬</a>
+            </div>
+            <p>© 2026 Девичники. Все права защищены с любовью 🤍</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox for Videos -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+        <div class="lightbox-content">
+            <video id="lightbox-video" controls autoplay>
+                <source src="" type="video/mp4">
+            </video>
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+        </div>
+    </div>
+
+    <script>
+        // Voice greeting with audio file
+        function playGreeting() {
+            const audio = new Audio('Новая запись 5.m4a');
+            audio.play().catch(err => {
+                console.log('Audio playback failed:', err);
+                // Fallback to speech synthesis if audio fails
+                if ('speechSynthesis' in window) {
+                    const utterance = new SpeechSynthesisUtterance('Приветствую тебя, моя подруга. Добро пожаловать в наше пространство тепла и уюта');
+                    utterance.lang = 'ru-RU';
+                    utterance.rate = 0.85;
+                    utterance.pitch = 1.1;
+                    utterance.volume = 0.8;
+                    speechSynthesis.speak(utterance);
+                }
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.activity-card, .event-card, .benefit-item, .testimonial-card, .process-step, .video-item').forEach(el => {
+            el.classList.add('fade-in');
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Here you would typically send to a backend
+            console.log('Form submitted:', data);
+            
+            alert('Спасибо за заявку! ✨ Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        // Lightbox functions
+        function openLightbox(videoSrc, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxVideo = document.getElementById('lightbox-video');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            
+            lightboxVideo.querySelector('source').src = videoSrc;
+            lightboxVideo.load();
+            lightboxCaption.textContent = caption;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(e) {
+            if (e.target !== e.currentTarget && !e.target.classList.contains('lightbox-close')) {
+                return;
+            }
+            const lightbox = document.getElementById('lightbox');
+            const lightboxVideo = document.getElementById('lightbox-video');
+            
+            lightboxVideo.pause();
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox({ target: document.getElementById('lightbox') });
+            }
+        });
+
+        // Lazy load videos on scroll for better performance
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const video = entry.target;
+                    if (video.dataset.src) {
+                        video.src = video.dataset.src;
+                        video.load();
+                        videoObserver.unobserve(video);
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('video[data-src]').forEach(video => {
+            videoObserver.observe(video);
+        });
+
+        // Welcome modal
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('welcomeModal').classList.add('active');
+            }, 500);
+        });
+
+        function enableSound() {
+            playGreeting();
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('welcomeModal').classList.remove('active');
+            document.getElementById('soundToggle').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
