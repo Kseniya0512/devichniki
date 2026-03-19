@@ -1258,8 +1258,8 @@
     <!-- Hero Section with Video -->
     <section class="hero">
         <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1533174072545-7f4b6f24b4a1?w=1920&h=1080&fit=crop">
-            <source src="7.mov" type="video/mp4">
-            <source src="7.MOV" type="video/mp4">
+            <source src="7.mp4" type="video/mp4">
+            <source src="7.mov" type="video/quicktime">
         </video>
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -1295,10 +1295,10 @@
                 <p>Никакой постановки — только настоящие эмоции, смех и атмосфера, которую хочется переживать снова и снова</p>
             </div>
             <div class="video-grid">
-                <div class="video-item" onclick="openLightbox('1.mov', 'расслабляемся 🌿')">
+                <div class="video-item" onclick="openLightbox('1.mp4', 'расслабляемся 🌿')">
                     <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
-                        <source src="1.mov" type="video/mp4">
-                        <source src="1.MOV" type="video/mp4">
+                        <source src="1.mp4" type="video/mp4">
+                        <source src="1.mov" type="video/quicktime">
                     </video>
                     <div class="video-overlay">
                         <div class="video-caption">расслабляемся 🌿</div>
@@ -1307,10 +1307,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="video-item" onclick="openLightbox('5.mov', 'мини трипы по Insta-местам 📸')">
+                <div class="video-item" onclick="openLightbox('5.mp4', 'мини трипы по Insta-местам 📸')">
                     <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
-                        <source src="5.mov" type="video/mp4">
-                        <source src="5.MOV" type="video/mp4">
+                        <source src="5.mp4" type="video/mp4">
+                        <source src="5.mov" type="video/quicktime">
                     </video>
                     <div class="video-overlay">
                         <div class="video-caption">мини трипы по Insta-местам 📸</div>
@@ -1319,10 +1319,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="video-item" onclick="openLightbox('3.mov', 'танцуем на закате и едим 🌅')">
+                <div class="video-item" onclick="openLightbox('3.mp4', 'танцуем на закате и едим 🌅')">
                     <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
-                        <source src="3.mov" type="video/mp4">
-                        <source src="3.MOV" type="video/mp4">
+                        <source src="3.mp4" type="video/mp4">
+                        <source src="3.mov" type="video/quicktime">
                     </video>
                     <div class="video-overlay">
                         <div class="video-caption">танцуем на закате и едим 🌅</div>
@@ -1331,10 +1331,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="video-item" onclick="openLightbox('6.mov', 'танцуем и смеемся 💃')">
+                <div class="video-item" onclick="openLightbox('6.mp4', 'танцуем и смеемся 💃')">
                     <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
-                        <source src="6.mov" type="video/mp4">
-                        <source src="6.MOV" type="video/mp4">
+                        <source src="6.mp4" type="video/mp4">
+                        <source src="6.mov" type="video/quicktime">
                     </video>
                     <div class="video-overlay">
                         <div class="video-caption">танцуем и смеемся 💃</div>
@@ -1343,10 +1343,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="video-item" onclick="openLightbox('весна.MOV', 'весеннее настроение 🌸')">
+                <div class="video-item" onclick="openLightbox('vesna.mp4', 'весеннее настроение 🌸')">
                     <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
-                        <source src="весна.MOV" type="video/mp4">
-                        <source src="весна.MOV" type="video/mp4">
+                        <source src="vesna.mp4" type="video/mp4">
+                        <source src="весна.MOV" type="video/quicktime">
                     </video>
                     <div class="video-overlay">
                         <div class="video-caption">весеннее настроение 🌸</div>
@@ -1355,9 +1355,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="video-item" onclick="openLightbox('готовка .MP4', 'вкусно готовим 👩‍🍳')">
+                <div class="video-item" onclick="openLightbox('gotovka.mp4', 'вкусно готовим 👩‍🍳')">
                     <video muted loop playsinline onmouseenter="this.play()" onmouseleave="this.pause(); this.currentTime = 0;">
-                        <source src="готовка .MP4" type="video/mp4">
+                        <source src="gotovka.mp4" type="video/mp4">
                         <source src="готовка .MP4" type="video/mp4">
                     </video>
                     <div class="video-overlay">
@@ -1750,8 +1750,15 @@
             const lightbox = document.getElementById('lightbox');
             const lightboxVideo = document.getElementById('lightbox-video');
             const lightboxCaption = document.getElementById('lightbox-caption');
+
+            // Try MP4 first, then MOV
+            const mp4Src = videoSrc.replace('.mov', '.mp4').replace('.MOV', '.mp4');
+            const movSrc = videoSrc;
             
-            lightboxVideo.querySelector('source').src = videoSrc;
+            lightboxVideo.innerHTML = `
+                <source src="${mp4Src}" type="video/mp4">
+                <source src="${movSrc}" type="video/quicktime">
+            `;
             lightboxVideo.load();
             lightboxCaption.textContent = caption;
             lightbox.classList.add('active');
